@@ -1,6 +1,6 @@
 # Propensão de conversão em campanha de telemarketing bancário
 
-> Projeto final do MBA TripleTen. Status: Entrega 1 (diagnóstico e preparação).
+> Projeto final do MBA TripleTen. Status: Etapas 1 a 3 concluídas.
 
 ## Problema de negócio
 Um banco vende depósitos a prazo por telefone. No período analisado, foram cerca de 24 contatos para cada venda.
@@ -14,14 +14,21 @@ O projeto cria um modelo que ordena os clientes pela chance de conversão.
 ## Variável alvo
 `y`: o cliente assinou o depósito a prazo (yes/no). Na base consolidada, chama-se `converteu` (1/0). A taxa de conversão é de 11,7%.
 
-## KPIs
-| Tipo | Métrica | Meta |
-|---|---|---|
-| Técnica | AUC-ROC (teste aleatório) | 0,80 ou mais |
-| Técnica | F1-score (teste aleatório) | 0,50 ou mais |
-| Robustez | AUC no período mais recente | Reportar, sem meta |
-| Negócio (teste aleatório) | Vendas captadas ligando para 30% dos clientes | 70% ou mais |
-| Negócio | Resultado em R$ de priorizar a lista | Definir após as premissas de custo e margem |
+## Resultados e KPIs
+Modelo: LightGBM otimizado com Optuna.
+
+| Tipo | Métrica | Meta | Resultado |
+|---|---|---|---|
+| Técnica | AUC-ROC (teste aleatório) | 0,80 | 0,763 |
+| Técnica | F1-score (teste aleatório) | 0,50 | 0,405 |
+| Negócio | Vendas captadas em 30% da lista (teste aleatório) | 70% | 64,7% |
+| Robustez | AUC no período recente | Só reportar | 0,702 |
+
+**As metas não foram atingidas.** Elas foram calibradas com variáveis que saíram do modelo: `campaign`, que só é conhecida no fim, e o mês, que revela a época e piora a previsão no período recente.
+
+**Recomendação:** usar o modelo para definir a ordem das ligações, não para cortar clientes. No cenário base, priorizar 30% da lista rende R$ 75 mil a mais do que uma ordem aleatória no período recente (cerca de 9 mil clientes). Cortar a lista daria prejuízo de R$ 150 mil. Os valores usam premissas de custo e margem para o Brasil, descritas no notebook 02.
+
+**Viés:** o modelo prioriza menos os compradores de 45 a 54 anos (48%) do que os de até 24 (92%). O notebook 03 traz os testes e as medidas propostas.
 
 ## Exploração inicial
 - **O tempo muda tudo.** A conversão trimestral vai de 4% (2T08) a 55% (2T10), enquanto o volume de clientes contatados cai.
@@ -29,7 +36,6 @@ O projeto cria um modelo que ordena os clientes pela chance de conversão.
 - **Histórico pesa.** Quem comprou na campanha anterior converte 65%, contra 9% de quem nunca foi contatado.
 - **Teste de hipótese.** O efeito do histórico é significativo (p < 0,001) mesmo comparando clientes do mesmo trimestre. A razão de chances cai de 18,2 para 3,7 com esse controle.
 - **Idade tem relação em U.** Até 24 anos e 65+ convertem mais, embora a correlação seja quase zero.
-- **Cortar a lista pode dar prejuízo.** No período recente, ligar só para 30% dos clientes compensa apenas se a margem por venda for menor que cerca de 9 contatos. Priorizar é o uso mais seguro do modelo (`notebooks/02_previa_impacto.ipynb`).
 
 Detalhes em `notebooks/01_eda_preparacao.ipynb`.
 
@@ -40,8 +46,9 @@ Detalhes em `notebooks/01_eda_preparacao.ipynb`.
 
 ## Estrutura
 - `dados/`: bases e dicionário
-- `src/`: script de consolidação e cálculo de impacto
-- `notebooks/`: análises, em ordem numérica
+- `src/`: consolidação da base, funções de modelagem e cálculo de impacto
+- `notebooks/`: validação (00), EDA (01), modelagem e impacto (02), otimização, SHAP e vieses (03)
+- `modelos/`: modelo final treinado
 - `Relatorios/`: validações e relatórios de revisão
 
 ## Como rodar
@@ -53,5 +60,10 @@ python src/consolidar_base.py   # gera a base consolidada
 jupyter notebook
 ```
 
-## Fonte
+## Fontes das premissas em R$
+- Tíquete médio do varejo tradicional, R$ 14.696 (jun/2026): [Anbima, via BP Money](https://bpmoney.com.br/mercado/pessoa-fisica-investe-r-914-trilhoes-no-1o-semestre-renda-fixa-lidera/)
+- Custo mensal por posição de atendimento, R$ 9 mil a R$ 10 mil: [QuestionPro](https://www.questionpro.com/blog/pt_br/custo-operacao-cx/)
+- Spread de 1% ao ano e ocupação de 50%: hipóteses do projeto
+
+## Fonte dos dados
 S. Moro, R. Laureano e P. Cortez. Using Data Mining for Bank Direct Marketing: An Application of the CRISP-DM Methodology. ESM'2011, pp. 117-121. Base: https://archive.ics.uci.edu/dataset/222/bank+marketing

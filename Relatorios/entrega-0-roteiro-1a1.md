@@ -61,8 +61,8 @@ O exemplo do enunciado (F1 acima de 0,8) não é realista aqui: nem com `duratio
 **Negócio**
 - Captar pelo menos 70% das vendas ligando para 30% dos clientes
 - Economia em R$ = contatos evitados x custo por contato - vendas perdidas x margem por venda
-- Custo por contato: a definir, com fonte
-- Margem por venda: a definir, com fonte
+- Custo por contato: premissa detalhada no notebook 02
+- Margem por venda: premissa detalhada no notebook 02
 
 ## 5. Perguntas para a tutoria
 1. A avaliação principal deve ser aleatória ou temporal? Proposta: aleatória para comparar modelos, temporal como teste de robustez.
