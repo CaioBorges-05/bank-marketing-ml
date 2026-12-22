@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bank-marketing-ml
+    runtime: docker
+    plan: free
+    healthCheckPath: /saude

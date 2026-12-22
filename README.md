@@ -1,6 +1,6 @@
 # Propensão de conversão em campanha de telemarketing bancário
 
-> Projeto final do MBA TripleTen. Status: Etapas 1 a 3 concluídas.
+> Projeto final do MBA TripleTen. Status: Etapas 1 a 3 concluídas. Etapa 4 (API) pronta, com publicação no Render em andamento.
 
 ## Problema de negócio
 Um banco vende depósitos a prazo por telefone. No período analisado, foram cerca de 24 contatos para cada venda.
@@ -48,7 +48,8 @@ Detalhes em `notebooks/01_eda_preparacao.ipynb`.
 - `dados/`: bases e dicionário
 - `src/`: consolidação da base, funções de modelagem e cálculo de impacto
 - `notebooks/`: validação (00), EDA (01), modelagem e impacto (02), otimização, SHAP e vieses (03)
-- `modelos/`: modelo final treinado
+- `modelos/`: modelo final treinado e faixas de prioridade
+- `api/`, `tests/`, `exemplos/`: API em FastAPI, testes e exemplo de requisição
 - `Relatorios/`: validações e relatórios de revisão
 
 ## Como rodar
@@ -59,6 +60,30 @@ pip install -r requirements.txt
 python src/consolidar_base.py   # gera a base consolidada
 jupyter notebook
 ```
+
+## API
+| Rota | O que faz |
+|---|---|
+| `GET /saude` | Confirma que a API está no ar |
+| `POST /prever` | Prevê a chance de um cliente |
+| `POST /priorizar` | Ordena uma lista de até 1.000 clientes |
+
+A documentação interativa fica em `/docs`. Cada resposta traz a probabilidade, a prioridade (alta, média ou baixa) e os três fatores que mais pesaram.
+
+Rodar com Docker:
+```bash
+docker build -t bank-marketing-ml .
+docker run -p 8000:8000 bank-marketing-ml
+```
+
+Exemplo de requisição:
+```bash
+curl -X POST http://localhost:8000/priorizar \
+  -H "Content-Type: application/json" \
+  -d @exemplos/priorizar.json
+```
+
+Rodar os testes: `python -m pytest`
 
 ## Fontes das premissas em R$
 - Tíquete médio do varejo tradicional, R$ 14.696 (jun/2026): [Anbima, via BP Money](https://bpmoney.com.br/mercado/pessoa-fisica-investe-r-914-trilhoes-no-1o-semestre-renda-fixa-lidera/)

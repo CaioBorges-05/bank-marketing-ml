@@ -1,0 +1,7 @@
+{
+  "clientes": [
+    {"age": 48, "job": "blue-collar", "marital": "married", "education": "primary", "default": 0, "balance": 50, "housing": 1, "loan": 1, "contact": "cellular", "previous": 0, "poutcome": "sem_historico", "recencia_contato": "nunca"},
+    {"age": 68, "job": "retired", "marital": "married", "education": "secondary", "default": 0, "balance": 2500, "housing": 0, "loan": 0, "contact": "cellular", "previous": 2, "poutcome": "success", "recencia_contato": "91_a_180d"},
+    {"age": 30, "job": "management", "marital": "single", "education": "tertiary", "default": 0, "balance": 1200, "housing": 0, "loan": 0, "contact": "cellular", "previous": 0, "poutcome": "sem_historico", "recencia_contato": "nunca"}
+  ]
+}
