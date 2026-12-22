@@ -72,6 +72,7 @@ O exemplo do enunciado (F1 acima de 0,8) não é realista aqui: nem com `duratio
 5. Posso usar premissas de mercado para custo e margem, com a fonte documentada?
 
 ## 6. Validação da tutoria
-- Data: ____
-- Decisão: ____
-- Ajustes pedidos: ____
+- Data: 21/12/2026
+- Decisão: ok da tutoria para uso da base
+- Ajustes pedidos: nenhum
+- Registrado por: Caio Borges
