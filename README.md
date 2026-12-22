@@ -1,6 +1,10 @@
 # Propensão de conversão em campanha de telemarketing bancário
 
-> Projeto final do MBA TripleTen. Status: Etapas 1 a 3 concluídas. Etapa 4 (API) pronta, com publicação no Render em andamento.
+> Projeto final do MBA TripleTen. Status: Etapas 1 a 4 concluídas.
+
+**API no ar:** https://bank-marketing-ml-bfek.onrender.com (a documentação interativa abre direto)
+
+O plano gratuito desliga a API quando ninguém usa. A primeira chamada pode levar 1 minuto ou mais. Se demorar, espere e recarregue a página.
 
 ## Problema de negócio
 Um banco vende depósitos a prazo por telefone. No período analisado, foram cerca de 24 contatos para cada venda.
@@ -76,9 +80,9 @@ docker build -t bank-marketing-ml .
 docker run -p 8000:8000 bank-marketing-ml
 ```
 
-Exemplo de requisição:
+Exemplo de requisição, na raiz do projeto. Para testar no seu computador, troque a URL por `http://localhost:8000`:
 ```bash
-curl -X POST http://localhost:8000/priorizar \
+curl -X POST https://bank-marketing-ml-bfek.onrender.com/priorizar \
   -H "Content-Type: application/json" \
   -d @exemplos/priorizar.json
 ```
