@@ -73,5 +73,5 @@ O exemplo do enunciado (F1 acima de 0,8) não é realista aqui: nem com `duratio
 
 ## 6. Validação da tutoria
 - Data: ____
-- Decisão: base aprovada
-- Ajustes pedidos: nenhum
+- Decisão: ____
+- Ajustes pedidos: ____
