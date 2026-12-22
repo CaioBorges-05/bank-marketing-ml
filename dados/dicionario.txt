@@ -1,0 +1,45 @@
+DICIONÁRIO DE DADOS: bank-full.csv
+Fonte: UCI Machine Learning Repository, Bank Marketing (id 222)
+Separador: ponto e vírgula. 45.211 linhas, 17 colunas. Cada linha é um cliente contatado em uma campanha.
+Ordem das linhas: cronológica, de maio/2008 a novembro/2010.
+
+COLUNA     TIPO        SIGNIFICADO
+age        numérica    Idade do cliente
+job        categórica  Tipo de ocupação ("unknown" = não informado)
+marital    categórica  Estado civil ("divorced" inclui viúvos)
+education  categórica  Escolaridade: primary, secondary, tertiary, unknown
+default    binária     Tem crédito em inadimplência?
+balance    numérica    Saldo médio anual, em euros (pode ser negativo)
+housing    binária     Tem financiamento imobiliário?
+loan       binária     Tem empréstimo pessoal?
+contact    categórica  Meio do último contato: cellular, telephone, unknown
+day        numérica    Dia do mês do último contato
+month      categórica  Mês do último contato
+duration   numérica    Duração da última ligação, em segundos. NÃO USAR NO MODELO: só é conhecida depois da ligação
+campaign   numérica    Contatos com o cliente nesta campanha, incluindo o último
+pdays      numérica    Dias desde o contato de uma campanha anterior (-1 = nunca contatado)
+previous   numérica    Contatos feitos antes desta campanha
+poutcome   categórica  Resultado da campanha anterior: success, failure, other, unknown
+y          ALVO        Assinou o depósito a prazo? yes / no
+
+
+DICIONÁRIO DA BASE PARA ML: base_consolidada.csv
+Gerada por src/consolidar_base.py. Separador: vírgula. 45.195 linhas, 15 colunas.
+
+COLUNA             TIPO        SIGNIFICADO
+age                numérica    Idade do cliente
+job                categórica  Ocupação ("unknown" = não informado)
+marital            categórica  Estado civil
+education          categórica  Escolaridade ("unknown" = não informado)
+default            0/1         Tem crédito em inadimplência
+balance            numérica    Saldo médio anual, em euros
+housing            0/1         Tem financiamento imobiliário
+loan               0/1         Tem empréstimo pessoal
+contact            categórica  Meio do último contato
+campaign           numérica    Contatos nesta campanha. ATENÇÃO: total só conhecido no último contato
+previous           numérica    Contatos antes desta campanha
+poutcome           categórica  Resultado anterior: success, failure, other, sem_historico
+converteu          ALVO 0/1    Assinou o depósito a prazo
+data_contato       data        Data do último contato (ano reconstruído). Usar só para dividir treino e teste
+recencia_contato   categórica  Tempo desde o contato de campanha anterior: nunca, ate_90d, 91_a_180d,
+                               181_a_365d, mais_365d
